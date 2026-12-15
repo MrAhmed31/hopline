@@ -37,7 +37,7 @@ jobs:
             sleep $((attempt * 30))
           done
           exit 1
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: hopline-debug-apk
           path: build/app/outputs/flutter-apk/app-debug.apk
