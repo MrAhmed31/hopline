@@ -1,8 +1,10 @@
 package com.hopline.hopline
 
+import android.Manifest
 import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothManager
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.location.LocationManager
 import android.os.Build
 import android.provider.Settings
@@ -27,8 +29,7 @@ class MainActivity : FlutterActivity() {
                     "bluetoothEnabled" -> result.success(isBluetoothOn())
                     "locationEnabled" -> result.success(isLocationOn())
                     "requestEnableBluetooth" -> {
-                        requestBluetooth()
-                        result.success(null)
+                        requestBluetooth(result)
                     }
                     "requestEnableLocation" -> {
                         startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))
@@ -54,8 +55,12 @@ class MainActivity : FlutterActivity() {
     }
 
     private fun isBluetoothOn(): Boolean {
-        val manager = getSystemService(BluetoothManager::class.java)
-        return manager?.adapter?.isEnabled == true
+        return try {
+            val manager = getSystemService(BluetoothManager::class.java)
+            manager?.adapter?.isEnabled == true
+        } catch (_: SecurityException) {
+            false
+        }
     }
 
     private fun isLocationOn(): Boolean {
@@ -70,7 +75,20 @@ class MainActivity : FlutterActivity() {
     }
 
     @Suppress("DEPRECATION")
-    private fun requestBluetooth() {
-        startActivity(Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE))
+    private fun requestBluetooth(result: MethodChannel.Result) {
+        if (
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+            checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT) !=
+            PackageManager.PERMISSION_GRANTED
+        ) {
+            result.error("permission", "Allow nearby devices before turning on Bluetooth.", null)
+            return
+        }
+        try {
+            startActivity(Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE))
+            result.success(null)
+        } catch (_: SecurityException) {
+            result.error("permission", "Allow nearby devices before turning on Bluetooth.", null)
+        }
     }
 }
