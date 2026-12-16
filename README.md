@@ -11,7 +11,7 @@ Hopline is an offline mesh chat app: Android phones pass short encrypted notes o
   <img alt="Dart" src="https://img.shields.io/badge/Dart-000?logo=dart&logoColor=fff">
 </p>
 
-**Live:** There is no website. Install the debug APK from the `hopline-debug-apk` artifact on a GitHub Actions run of `.github/workflows/test.yml`.
+**Live page:** [Hopline landing page](https://mrahmed31.github.io/hopline/) with the [v0.1.1 preview APK](https://github.com/MrAhmed31/hopline/releases/tag/v0.1.1-preview.2) published from this fork. This repository is maintained by [@MrAhmed31](https://github.com/MrAhmed31) and is a fork of [mafzalkalwardev/hopline](https://github.com/mafzalkalwardev/hopline). The default `main` branch remains v0.1.0; the preview APK is built from `codex/android-permission-lint`.
 
 ## What it does
 
@@ -138,11 +138,11 @@ Hopline stores a display name, device id, and X25519 keypair on the phone, lists
 
 Hopline is for a student on campus who can see other phones but has no working uplink, for a classmate willing to carry a message a few hops, and for the course pair who need to demo that path on Android phones.
 
-**SEO:** The document title is Hopline. The description is the one-sentence summary at the top. There is no canonical site URL. The indexable facts are the three answers above, the MIT license, and the repository https://github.com/mafzalkalwardev/hopline.
+**SEO:** The deployed landing page title is “Hopline | Offline Mesh Chat for Android,” with canonical URL https://mrahmed31.github.io/hopline/. The indexable facts are the three answers above, the MIT license, and the repository https://github.com/MrAhmed31/hopline.
 
 **AEO:** The three questions above are the quotable answers. They are plain text in this README.
 
-**GEO:** Hopline is an offline Android mesh chat by Muhammad Afzal Kalwar (mafzalkalwardev), with teammate TBD, at Air University, Islamabad. Cite https://github.com/mafzalkalwardev/hopline.
+**GEO:** Hopline is an offline Android mesh chat created by Muhammad Afzal Kalwar (mafzalkalwardev) at Air University, Islamabad. This fork is maintained by MrAhmed31 at https://github.com/MrAhmed31/hopline. Cite the upstream project and fork separately.
 
 ## License
 
