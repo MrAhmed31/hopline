@@ -1,12 +1,16 @@
+import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import 'package:hopline/domain/chat_message.dart';
+import 'package:hopline/domain/shared_location.dart';
+import 'package:hopline/radio/location_platform.dart';
 import 'package:hopline/radio/mesh_platform.dart';
 import 'package:hopline/session/mesh_controller.dart';
 import 'package:hopline/ui/hop_entrance.dart';
 import 'package:hopline/ui/image_view_screen.dart';
+import 'package:hopline/ui/location_screen.dart';
 import 'package:hopline/ui/safety_sheet.dart';
 import 'package:hopline/ui/theme.dart';
 
@@ -29,6 +33,7 @@ class ChatScreen extends StatefulWidget {
 class _ChatScreenState extends State<ChatScreen> {
   final _text = TextEditingController();
   String? _error;
+  bool _gettingLocation = false;
 
   @override
   void dispose() {
@@ -81,12 +86,67 @@ class _ChatScreenState extends State<ChatScreen> {
     }
   }
 
+  Future<void> _shareLocation() async {
+    setState(() => _gettingLocation = true);
+    try {
+      final location = await LocationPlatform.currentLocation();
+      if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
+      setState(() => _gettingLocation = false);
+      final share = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Text('Share location with ${widget.title}?'),
+          content: Text(
+            '${location.coordinates}\n\nSend this point once in the chat.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(false),
+              child: const Text('Cancel'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.of(context).pop(true),
+              child: const Text('Share location'),
+            ),
+          ],
+        ),
+      );
+      if (share != true || !mounted) return;
+      final error = await widget.controller.sendText(
+        widget.chatId,
+        location.message,
+      );
+      if (mounted) setState(() => _error = error);
+    } on PlatformException catch (error) {
+      if (mounted) {
+        setState(() => _error = error.message ?? 'GPS is unavailable.');
+      }
+    } on StateError {
+      if (mounted) {
+        setState(() => _error = 'GPS closed before returning a location.');
+      }
+    } finally {
+      if (mounted) setState(() => _gettingLocation = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.title),
         actions: [
+          if (widget.chatId.startsWith('dm:') && LocationPlatform.isSupported)
+            IconButton(
+              tooltip: 'Share location',
+              onPressed: _gettingLocation ? null : _shareLocation,
+              icon: _gettingLocation
+                  ? const SizedBox.square(
+                      dimension: 20,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.location_on_outlined),
+            ),
           if (widget.chatId.startsWith('dm:'))
             IconButton(
               tooltip: 'Safety number',
@@ -180,6 +240,7 @@ class _Bubble extends StatelessWidget {
     if (message.kind == 'image') {
       return _ImageBubble(message: message);
     }
+    final location = SharedLocation.fromMessage(message.text);
     final mine = message.direction == 'out';
     final scheme = Theme.of(context).colorScheme;
     final status = switch (message.status) {
@@ -206,12 +267,28 @@ class _Bubble extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    message.text,
-                    style: TextStyle(
-                      color: mine ? HoplineColors.paper : scheme.onSurface,
+                  if (location == null)
+                    Text(
+                      message.text,
+                      style: TextStyle(
+                        color: mine ? HoplineColors.paper : scheme.onSurface,
+                      ),
+                    )
+                  else
+                    TextButton.icon(
+                      style: mine
+                          ? TextButton.styleFrom(
+                              foregroundColor: HoplineColors.paper,
+                            )
+                          : null,
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => LocationScreen(destination: location),
+                        ),
+                      ),
+                      icon: const Icon(Icons.location_on_outlined),
+                      label: const Text('View location'),
                     ),
-                  ),
                   if (status.isNotEmpty)
                     Text(
                       status,

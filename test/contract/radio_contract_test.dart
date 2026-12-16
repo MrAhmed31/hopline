@@ -1,16 +1,34 @@
 import 'dart:typed_data';
 
+import 'package:flutter/services.dart' show PlatformException;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hopline/images/image_transfer.dart';
 import 'package:hopline/permissions/mesh_permissions.dart';
 import 'package:hopline/permissions/permission_plan.dart';
 import 'package:hopline/transport/connection_policy.dart';
+import 'package:hopline/transport/mesh_transport.dart';
 import 'package:hopline/transport/nearby_transport.dart';
 import 'package:image/image.dart' as img;
 import 'package:nearby_connections/nearby_connections.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 void main() {
+  test('a native radio error can be handled and startup can be retried', () async {
+    final client = _FakeNearby()..rejectAdvertising = true;
+    final transport = NearbyMeshTransport(
+      deviceId: 'device-a',
+      displayName: 'Ada',
+      client: client,
+      isAndroid: () => true,
+    );
+
+    await expectLater(transport.start(), throwsA(isA<MeshSendException>()));
+    expect(client.stoppedAll, 1);
+    client.rejectAdvertising = false;
+    await transport.start();
+    expect(client.advertised, ['Ada']);
+  });
+
   test('Android 11 does not warn about nearby Wi-Fi permission', () async {
     final asked = <Permission>[];
     final permissions = AndroidMeshPermissions(
@@ -47,8 +65,10 @@ void main() {
     final outcome = await permissions.request();
     expect(outcome.granted, isTrue);
     expect(outcome.message, contains('Nearby Wi-Fi permission was not granted'));
+    expect(meshPermissionsForSdk(32), isNot(contains(Permission.nearbyWifiDevices)));
     expect(meshPermissionsForSdk(33), contains(Permission.nearbyWifiDevices));
-    expect(nearbyWifiWarning(sdkInt: 30, granted: false), isEmpty);
+    expect(nearbyWifiWarning(sdkInt: 32, granted: false), isEmpty);
+    expect(nearbyWifiWarning(sdkInt: 33, granted: true), isEmpty);
   });
 
   test('the lower display name is the one that requests the link', () {
@@ -82,15 +102,16 @@ void main() {
   });
 
   test('a compressed picture round-trips through chunks', () {
-    final source = img.Image(width: 480, height: 320);
+    final source = img.Image(width: 1280, height: 640);
     img.fill(source, color: img.ColorRgb8(20, 80, 40));
     final raw = Uint8List.fromList(img.encodePng(source));
-    final jpeg = ImageTransfer.compress(raw, maxEdge: 64, maxBytes: 96 * 1024);
+    final jpeg = ImageTransfer.compress(raw);
     expect(jpeg, isNotNull);
-    expect(jpeg!.length, lessThan(96 * 1024));
+    expect(jpeg!.length, lessThanOrEqualTo(96 * 1024));
     final decoded = img.decodeImage(jpeg)!;
-    expect(decoded.width, lessThanOrEqualTo(64));
-    expect(decoded.height, lessThanOrEqualTo(64));
+    expect(decoded.width, 1024);
+    expect(decoded.height, 512);
+    expect(ImageTransfer.compress(raw, maxEdge: 64, maxBytes: 1), isNull);
     final parts = ImageTransfer.split(jpeg, chunkSize: 100);
     expect(ImageTransfer.join(parts), jpeg);
   });
@@ -98,6 +119,8 @@ void main() {
 
 class _FakeNearby implements NearbyClient {
   final advertised = <String>[];
+  var rejectAdvertising = false;
+  var stoppedAll = 0;
   var stoppedAdvertising = 0;
   var stoppedDiscovery = 0;
 
@@ -108,6 +131,9 @@ class _FakeNearby implements NearbyClient {
     required OnConnectionResult onConnectionResult,
     required OnDisconnected onDisconnected,
   }) async {
+    if (rejectAdvertising) {
+      throw PlatformException(code: 'Failure', message: '8007: STATUS_RADIO_ERROR');
+    }
     advertised.add(displayName);
     return true;
   }
@@ -150,5 +176,7 @@ class _FakeNearby implements NearbyClient {
   }
 
   @override
-  Future<void> stopAll() async {}
+  Future<void> stopAll() async {
+    stoppedAll++;
+  }
 }

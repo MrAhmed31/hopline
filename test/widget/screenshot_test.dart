@@ -5,6 +5,7 @@ import 'package:hopline/session/mesh_controller.dart';
 import 'package:hopline/storage/memory_message_store.dart';
 import 'package:hopline/transport/sim_network.dart';
 import 'package:hopline/ui/hopline_app.dart';
+import 'package:hopline/ui/hopline_mark.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Renders the real chats screen. Run with --update-goldens and
@@ -36,8 +37,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(HoplineApp(controller: ada));
-    await tester.pumpAndSettle();
+    await _pumpApp(tester, ada);
     await expectLater(
       find.byType(HoplineApp),
       matchesGoldenFile('../../docs/media/phone.png'),
@@ -50,8 +50,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(HoplineApp(controller: ada));
-    await tester.pumpAndSettle();
+    await _pumpApp(tester, ada);
     await expectLater(
       find.byType(HoplineApp),
       matchesGoldenFile('../../docs/media/desktop.png'),
@@ -76,8 +75,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(HoplineApp(controller: ada));
-    await tester.pumpAndSettle();
+    await _pumpApp(tester, ada);
     await tester.tap(find.byKey(const Key('nav-mesh')));
     await tester.pumpAndSettle();
     await expectLater(
@@ -97,9 +95,25 @@ Future<void> _shot(
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.resetPhysicalSize);
   addTearDown(tester.view.resetDevicePixelRatio);
-  await tester.pumpWidget(HoplineApp(controller: controller));
-  await tester.pumpAndSettle();
+  await _pumpApp(tester, controller);
   await expectLater(find.byType(HoplineApp), matchesGoldenFile(file));
+}
+
+Future<void> _pumpApp(WidgetTester tester, MeshController controller) async {
+  await tester.pumpWidget(HoplineApp(controller: controller));
+  final logo = find.descendant(
+    of: find.byType(HoplineMark),
+    matching: find.byType(Image),
+  );
+  final image = tester.widget<Image>(logo);
+  await tester.runAsync(
+    () => precacheImage(image.image, tester.element(logo)),
+  );
+  await tester.pumpAndSettle();
+  expect(tester.widget<RawImage>(find.descendant(
+    of: logo,
+    matching: find.byType(RawImage),
+  )).image, isNotNull);
 }
 
 Future<MeshController> _ready() async {

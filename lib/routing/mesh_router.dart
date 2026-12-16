@@ -146,7 +146,9 @@ class MeshRouter {
       }
       // A retry keeps the same id. Relays must still carry it or a lost
       // ack can never be repaired past the first hop. Delivery stays once.
-      if (incoming.destinationId != localId && incoming.ttl > 1) {
+      if (incoming.destinationId != null &&
+          incoming.destinationId != localId &&
+          incoming.ttl > 1) {
         _flood(
           incoming.copyWith(
             ttl: incoming.ttl - 1,

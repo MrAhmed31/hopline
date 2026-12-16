@@ -72,6 +72,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/branding/hopline_logo.png
+    - assets/maps/air-university-e9.json
   fonts:
     - family: Fraunces
       fonts:

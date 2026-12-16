@@ -47,4 +47,6 @@ There is none against a later theft of the recipient private key. The ephemeral 
 
 ## Keys at rest
 
+Android reads precise location when the user opens the location-sharing prompt or starts walking directions. A confirmed share sends one coordinate pair as encrypted 1:1 chat text. The shared point is stored with that chat on both devices. GPS fixes used for directions stay on the navigating handset, and the offline map needs no network lookup.
+
 Private keys live in `hopline.db` on app storage. The database is not separately encrypted. Android app storage is the boundary. Root access or a backup that includes the database copies the keys.

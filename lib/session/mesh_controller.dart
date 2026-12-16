@@ -447,26 +447,36 @@ class MeshController extends ChangeNotifier {
     if (!outcome.granted) {
       return;
     }
-    try {
-      await transport.start();
-    } on MeshSendException catch (error) {
-      radioMessage = error.message;
-      _announce();
-      return;
-    }
     await _refreshHardware();
+    var radioStarted = false;
+    if (bluetoothOn && locationOn) {
+      radioStarted = await _startRadio(transport, outcome.message);
+    }
     if (!bluetoothOn) {
       await promptEnableBluetooth();
     }
     if (!locationOn) {
       await promptEnableLocation();
     }
-    _watchHardware();
+    _watchHardware(transport, outcome.message, radioStarted: radioStarted);
     if (backgroundRelay) {
       await MeshPlatform.startMeshService();
       serviceRunning = true;
     }
     _announce();
+  }
+
+  Future<bool> _startRadio(MeshTransport transport, String readyMessage) async {
+    try {
+      await transport.start();
+      radioMessage = readyMessage;
+      return true;
+    } on MeshSendException catch (error) {
+      radioMessage = error.message;
+      return false;
+    } finally {
+      _notify();
+    }
   }
 
   Future<void> _refreshHardware() async {
@@ -483,13 +493,32 @@ class MeshController extends ChangeNotifier {
     _notify();
   }
 
-  void _watchHardware() {
+  void _watchHardware(
+    MeshTransport transport,
+    String readyMessage, {
+    required bool radioStarted,
+  }) {
     _radioTimer?.cancel();
     if (!Platform.isAndroid) {
       return;
     }
-    _radioTimer = Timer.periodic(const Duration(seconds: 4), (_) {
-      unawaited(_refreshHardware());
+    var checking = false;
+    _radioTimer = Timer.periodic(const Duration(seconds: 4), (_) async {
+      if (checking) {
+        return;
+      }
+      checking = true;
+      try {
+        await _refreshHardware();
+        if (!_disposed && !radioStarted && bluetoothOn && locationOn) {
+          radioStarted = await _startRadio(transport, readyMessage);
+          if (radioStarted) {
+            _announce();
+          }
+        }
+      } finally {
+        checking = false;
+      }
     });
   }
 

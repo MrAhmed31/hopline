@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:flutter/services.dart' show PlatformException;
 import 'package:nearby_connections/nearby_connections.dart';
 
 import 'package:hopline/protocol/limits.dart';
@@ -57,6 +58,21 @@ class NearbyMeshTransport implements MeshTransport {
         'Nearby Connections is an Android radio. This device cannot join the mesh.',
       );
     }
+    try {
+      await _startRadio();
+    } on PlatformException {
+      try {
+        await _client.stopAll();
+      } on PlatformException {
+        // The radio can also reject cleanup when it is unavailable.
+      }
+      throw MeshSendException(
+        'Nearby Connections could not start. Check Bluetooth and location.',
+      );
+    }
+  }
+
+  Future<void> _startRadio() async {
     final advertised = await _client.startAdvertising(
       displayName: displayName,
       onConnectionInitiated: (id, info) {
@@ -73,6 +89,7 @@ class NearbyMeshTransport implements MeshTransport {
       onEndpointLost: _onLost,
     );
     if (!advertised || !discovering) {
+      await _client.stopAll();
       throw MeshSendException(
         'Nearby Connections did not start. Turn Bluetooth and location on, then try again.',
       );

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:hopline/domain/peer.dart';
+import 'package:hopline/domain/shared_location.dart';
 import 'package:hopline/protocol/limits.dart';
 import 'package:hopline/session/mesh_controller.dart';
 import 'package:hopline/ui/chat_screen.dart';
@@ -172,7 +173,9 @@ class _ChatIndex extends StatelessWidget {
     if (last.kind == 'image') {
       return 'Picture';
     }
-    return last.text;
+    return SharedLocation.fromMessage(last.text) == null
+        ? last.text
+        : 'Shared location';
   }
 }
 

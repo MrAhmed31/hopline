@@ -8,11 +8,18 @@ import android.os.Build
 import android.provider.Settings
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
+    private var locationStream: LocationStream? = null
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        val location = LocationStream(this)
+        locationStream = location
+        EventChannel(flutterEngine.dartExecutor.binaryMessenger, "com.hopline/location")
+            .setStreamHandler(location)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.hopline/radio")
             .setMethodCallHandler { call, result ->
                 when (call.method) {
@@ -39,6 +46,11 @@ class MainActivity : FlutterActivity() {
                     else -> result.notImplemented()
                 }
             }
+    }
+
+    override fun onStop() {
+        locationStream?.stop()
+        super.onStop()
     }
 
     private fun isBluetoothOn(): Boolean {

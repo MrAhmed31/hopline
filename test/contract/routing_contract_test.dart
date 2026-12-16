@@ -71,6 +71,30 @@ void main() {
     expect(lab.node('C').delivered.where((e) => e.id == 'loop'), hasLength(1));
   });
 
+  test('a relay floods a broadcast only once when two paths reach it', () {
+    final lab = _Lab(const ['A', 'B', 'C', 'D', 'E']);
+    final net = lab.network;
+    net.link('A', 'B');
+    net.link('A', 'C');
+    net.link('B', 'D');
+    net.link('C', 'D');
+    net.link('D', 'E');
+    var forwardsFromD = 0;
+    net.dropOnce = (bytes) {
+      final envelope = Envelope.decode(bytes);
+      if (envelope.path.last == 'D') {
+        forwardsFromD += 1;
+      }
+      return false;
+    };
+
+    lab.node('A').router.originate(_broadcast(id: 'two-paths', from: 'A'));
+
+    // D's first flood goes to E and to the branch it did not arrive from.
+    expect(forwardsFromD, 2);
+    expect(lab.node('E').delivered, hasLength(1));
+  });
+
   test('a cleartext ack does not clear the outbox', () {
     final lab = _Lab(const ['A', 'B']);
     lab.network.link('A', 'B');
