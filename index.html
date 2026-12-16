@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b3a2f">
+  <title>Hopline | Offline Mesh Chat for Android</title>
+  <meta name="description" content="Download Hopline, a free offline mesh chat app for Android. Send encrypted texts, pictures, and location pins over Nearby Connections without mobile data or internet.">
+  <link rel="canonical" href="https://mafzalkalwardev.github.io/hopline/">
+  <link rel="icon" href="docs/media/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hopline">
+  <meta property="og:title" content="Hopline | Offline Mesh Chat for Android">
+  <meta property="og:description" content="When the internet drops, Android phones can still pass encrypted texts, photos, and location pins through the Hopline mesh.">
+  <meta property="og:url" content="https://mafzalkalwardev.github.io/hopline/">
+  <meta property="og:image" content="https://mafzalkalwardev.github.io/hopline/docs/media/og.png">
+  <meta property="og:image:alt" content="Hopline branding with a hop-shaped H and an offline mesh illustration">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://mafzalkalwardev.github.io/hopline/#website",
+        "url": "https://mafzalkalwardev.github.io/hopline/",
+        "name": "Hopline",
+        "inLanguage": "en"
+      },
+      {
+        "@type": ["MobileApplication", "SoftwareApplication"],
+        "@id": "https://mafzalkalwardev.github.io/hopline/#app",
+        "name": "Hopline",
+        "url": "https://mafzalkalwardev.github.io/hopline/",
+        "description": "Free offline mesh chat for Android with encrypted direct messages, pictures, broadcasts, and location pins. Includes offline walking directions around Air University E-9 in Islamabad.",
+        "applicationCategory": "CommunicationApplication",
+        "operatingSystem": "Android 7.0 or later",
+        "softwareVersion": "0.1.1-preview.1",
+        "isAccessibleForFree": true,
+        "downloadUrl": "https://github.com/mafzalkalwardev/hopline/releases/download/v0.1.1-preview.1/hopline-universal-debug.apk",
+        "screenshot": [
+          "https://mafzalkalwardev.github.io/hopline/docs/media/phone.png",
+          "https://mafzalkalwardev.github.io/hopline/docs/media/frame-01.png",
+          "https://mafzalkalwardev.github.io/hopline/docs/media/frame-03.png"
+        ],
+        "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD"},
+        "author": {"@type": "Person", "name": "Muhammad Afzal Kalwar"},
+        "license": "https://github.com/mafzalkalwardev/hopline/blob/main/LICENSE"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#" aria-label="Hopline home"><img src="docs/media/logo.svg" width="36" height="36" alt="">Hopline</a>
+      <nav aria-label="Main navigation">
+        <a href="#how-it-works">How it works</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#guide">User guide</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="nav-download" href="#download">Get the app <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow"><span></span> Offline mesh chat for Android</p>
+          <h1>Stay in touch<br>when the internet <em>drops.</em></h1>
+          <p class="hero-copy">Hopline lets nearby Android phones pass encrypted messages, pictures, and location pins over Bluetooth and Wi-Fi Direct. Messages can hop through other phones in the mesh to reach their destination.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="https://github.com/mafzalkalwardev/hopline/releases/download/v0.1.1-preview.1/hopline-universal-debug.apk">Download Android APK <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#download">Installation guide <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="hero-meta">Free and open source · Android 7.0+ · 189 MiB</p>
+        </div>
+        <figure class="hero-art">
+          <span class="node a" aria-hidden="true"></span><span class="node b" aria-hidden="true"></span><span class="node c" aria-hidden="true"></span>
+          <div class="phone"><img src="docs/media/phone.png" width="390" height="844" alt="Hopline Chats screen showing Broadcast and a direct conversation with Bea" fetchpriority="high"></div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="facts" aria-label="Hopline at a glance">
+      <div class="wrap facts-grid">
+        <div><strong>Direct &amp; broadcast</strong><span>Message one peer or the mesh.</span></div>
+        <div><strong>Encrypted pictures &amp; pins</strong><span>Share a photo or a one-time location.</span></div>
+        <div><strong>Offline walking directions</strong><span>Bundled Air University E-9 map.</span></div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="wrap section">
+      <div class="section-heading">
+        <p class="eyebrow">The mesh</p>
+        <h2>How does Hopline work offline?</h2>
+        <p>Hopline uses Google Nearby Connections to discover and connect Android phones. After installation, the mesh can operate without mobile data, a SIM, an internet uplink, or an app server.</p>
+      </div>
+      <div class="three">
+        <article><h3>Find nearby phones</h3><p>Each phone advertises and discovers peers. Hopline accepts local connection requests automatically. Open <strong>Mesh</strong> to see whether a peer is direct, relayed, or lost.</p></article>
+        <article><h3>Relay over the mesh</h3><p>A phone can forward messages to connected peers. A hop limit bounds how far a message can travel, and message IDs prevent repeat broadcast floods. Relay phones see routing information and pass encrypted payloads onward.</p></article>
+        <article><h3>Confirm direct delivery</h3><p>For a 1:1 message, the destination sends an authenticated acknowledgement after decrypting and storing it. Queued text retries when a path returns. Broadcasts show <strong>Sent</strong> without per-recipient receipts.</p></article>
+      </div>
+    </section>
+
+    <section id="screenshots" class="gallery-section">
+      <div class="wrap section">
+        <div class="section-heading">
+          <p class="eyebrow">Screenshots</p>
+          <h2>See Hopline in use</h2>
+          <p>These screens come from the app’s screenshot tests with simulated peers.</p>
+        </div>
+        <div class="gallery">
+          <figure><img src="docs/media/frame-01.png" width="390" height="844" loading="lazy" alt="Hopline onboarding with the hop-shaped H and a display name field"><figcaption>Onboarding <span>Choose a handset name.</span></figcaption></figure>
+          <figure><img src="docs/media/frame-02.png" width="390" height="844" loading="lazy" alt="Hopline chat list displaying the Broadcast channel and Bea’s direct chat"><figcaption>Chats <span>Open a direct thread or broadcast.</span></figcaption></figure>
+          <figure><img src="docs/media/frame-03.png" width="390" height="844" loading="lazy" alt="Hopline Mesh screen showing Bea as a direct peer with safety-number and chat controls"><figcaption>Mesh <span>See peers and compare safety numbers.</span></figcaption></figure>
+        </div>
+        <p class="wide-link"><a href="docs/media/desktop.png">View the wide-layout screenshot ↗</a></p>
+      </div>
+    </section>
+
+    <section id="download" class="wrap section">
+      <div class="download-panel">
+        <div>
+          <p class="eyebrow">Android preview</p>
+          <h2>Install Hopline</h2>
+          <p>One APK includes ARM, ARM64, and x86-64. It uses Hopline’s shared debug signing key so builds signed with the same key can upgrade in place.</p>
+          <a class="button primary" href="https://github.com/mafzalkalwardev/hopline/releases/download/v0.1.1-preview.1/hopline-universal-debug.apk">Download Android APK <span aria-hidden="true">↓</span></a>
+          <p class="release-link"><a href="https://github.com/mafzalkalwardev/hopline/releases/tag/v0.1.1-preview.1">Version 0.1.1 preview · Release notes</a></p>
+        </div>
+        <ol>
+          <li><strong>Download the APK on your phone.</strong> Open it from Files or Downloads.</li>
+          <li><strong>Tap Install.</strong> If Android prompts for permission to install from that source, enable it for the app opening the file, then return to the installer.</li>
+          <li><strong>Open Hopline.</strong> Choose a display name, grant the requested permissions, and turn on Bluetooth and Location. Nearby uses Google Play services.</li>
+        </ol>
+        <details class="checksum">
+          <summary>Verify the APK download</summary>
+          <p>SHA-256 <code>74e2a3140ddbedb9acbd087a5b11a14f1ef8c9fbf6b123baa0a5821ff530763b</code></p>
+          <p>With Android Debug Bridge, you can also install with <code>adb install -r hopline-universal-debug.apk</code>.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="guide" class="wrap section guide">
+      <div class="section-heading">
+        <p class="eyebrow">User guide</p>
+        <h2>From first message to the next hop</h2>
+        <p>Put Hopline on two Android phones, use different names, and open the app on both. When the other phone appears in Mesh, you can start a conversation.</p>
+      </div>
+      <div class="guide-grid">
+        <article><h3>Send a direct message</h3><p>In <strong>Mesh</strong>, tap a peer’s chat icon, or open their thread in <strong>Chats</strong>. Type a note and tap <strong>Send</strong>. Pending text can retry when the peer returns. <strong>Delivered</strong> means the acknowledgement reached your phone.</p></article>
+        <article><h3>Send a broadcast</h3><p>Open <strong>Chats → Broadcast</strong> and send a note or picture. Phones that received your channel key can read it. In <strong>Settings → Rotate broadcast key</strong>, rotate the key for later broadcasts. Peers need the new key wrap to read those messages.</p></article>
+        <article><h3>Send a picture</h3><p>Tap the gallery or camera icon in a chat. Hopline resizes pictures to a longest edge of 1,024 pixels and a JPEG cap of 96 KB, then sends the sealed data in 12 KB chunks. The recipient can tap the picture to view it.</p></article>
+        <article><h3>Share a location pin</h3><p>Tap the pin in a <strong>1:1 chat</strong>, allow precise location, and confirm the coordinates to share a single point. The recipient taps <strong>View location</strong>. A fresh GPS fix is needed to share your position.</p></article>
+        <article><h3>Get offline walking directions</h3><p>Open a shared pin inside the Air University E-9 map and tap <strong>Start walking directions</strong>. Keep the screen open for GPS-based turn prompts. A connected mapped path must be near both points. The map covers a small part of Islamabad. <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>.</p></article>
+        <article><h3>Keep relaying with the screen off</h3><p>In <strong>Settings</strong>, turn on <strong>Keep relaying in the background</strong>. Hopline runs an Android foreground service with an ongoing notification. Use Settings or the notification to stop it.</p></article>
+      </div>
+    </section>
+
+    <section class="privacy-band">
+      <div class="wrap section privacy-grid">
+        <div><p class="eyebrow">Privacy &amp; limits</p><h2>What your peers can see</h2></div>
+        <div>
+          <p>Hopline uses X25519 and AES-256-GCM for 1:1 messages and stores chats in SQLite on the phone. Relays can see envelope metadata, including sender, destination, and path. Phones given a broadcast channel key can read its broadcasts.</p>
+          <p>Compare safety numbers in person to check that both phones have the expected public keys. The first key heard for a device ID is trusted, and the app has no ratchet or forward secrecy against later theft of a recipient’s private key. Local storage follows Android’s app-storage protections.</p>
+          <p>Text accepts up to 2,000 characters. The preview’s install and update were verified on an Infinix X697. Live GPS routing and two-phone delivery require additional field verification. <a href="https://github.com/mafzalkalwardev/hopline/blob/offline-location-and-phone-fixes/docs/THREAT_MODEL.md">Read the threat model</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="wrap section faq">
+      <div class="section-heading"><p class="eyebrow">Common questions</p><h2>Hopline FAQ</h2></div>
+      <div>
+        <details open><summary>Can I use Hopline without internet or a SIM?</summary><p>Yes. Install the APK first, then use the mesh with Bluetooth and Location enabled. Downloading the APK requires access to its file, which can also be transferred from another device.</p></details>
+        <details><summary>What can I do with one phone?</summary><p>You can onboard, open Chats, Mesh, and Settings, see your local broadcast, and check the relay notification. Exchanging messages requires a second Android phone. Demonstrating a relay requires a connected path with an intermediate phone.</p></details>
+        <details><summary>Can iPhone users join the mesh?</summary><p>The APK is for Android. The iOS interface does not join the Android Nearby mesh.</p></details>
+        <details><summary>Why is a message still pending?</summary><p>A direct message needs a route to the recipient and an acknowledgement back. Check that both phones are running Hopline, Bluetooth and Location are on, and the recipient appears in Mesh.</p></details>
+        <details><summary>Does the app track my location in the background?</summary><p>Sharing sends one point after you confirm. GPS updates for walking directions stay on your phone while you use the navigation screen. The relay service handles the mesh.</p></details>
+        <details><summary>Can I install over my current copy?</summary><p>Yes, if Android sees the same package and signing certificate. The preview replaced the previous shared-key debug APK on the Infinix with chats intact. If Android reports a signature conflict, check which build you installed before removing anything. Uninstalling can erase local chats.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-grid">
+      <div><a class="brand" href="#"><img src="docs/media/logo.svg" width="32" height="32" alt="">Hopline</a><p>An open-source mobile computing project by Muhammad Afzal Kalwar at Air University, Islamabad.</p></div>
+      <ul>
+        <li><a href="https://github.com/mafzalkalwardev/hopline">Source code</a></li>
+        <li><a href="https://github.com/mafzalkalwardev/hopline/blob/offline-location-and-phone-fixes/docs/RUNBOOK.md">Runbook</a></li>
+        <li><a href="https://github.com/mafzalkalwardev/hopline/issues">Issue tracker</a></li>
+        <li><a href="https://github.com/mafzalkalwardev/hopline/blob/main/LICENSE">MIT license</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
