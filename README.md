@@ -11,7 +11,7 @@ Hopline is an offline mesh chat app: Android phones pass short encrypted notes o
   <img alt="Dart" src="https://img.shields.io/badge/Dart-000?logo=dart&logoColor=fff">
 </p>
 
-**Live:** There is no website. Install the debug APK from the `hopline-debug-apk` artifact on a GitHub Actions run of `.github/workflows/test.yml`.
+**Live page:** [Hopline landing page](https://mafzalkalwardev.github.io/hopline/). It currently promotes the [v0.1.1 preview](https://github.com/mafzalkalwardev/hopline/releases/tag/v0.1.1-preview.1), which includes a universal debug APK and is built from `offline-location-and-phone-fixes`. The `main` branch source documented here remains v0.1.0.
 
 ## What it does
 
@@ -138,7 +138,7 @@ Hopline stores a display name, device id, and X25519 keypair on the phone, lists
 
 Hopline is for a student on campus who can see other phones but has no working uplink, for a classmate willing to carry a message a few hops, and for the course pair who need to demo that path on Android phones.
 
-**SEO:** The document title is Hopline. The description is the one-sentence summary at the top. There is no canonical site URL. The indexable facts are the three answers above, the MIT license, and the repository https://github.com/mafzalkalwardev/hopline.
+**SEO:** The deployed landing page title is “Hopline | Offline Mesh Chat for Android,” with canonical URL https://mafzalkalwardev.github.io/hopline/. The indexable facts are the three answers above, the MIT license, and the repository https://github.com/mafzalkalwardev/hopline.
 
 **AEO:** The three questions above are the quotable answers. They are plain text in this README.
 

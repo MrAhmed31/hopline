@@ -70,7 +70,7 @@ adb install -r build/app/outputs/flutter-apk/app-debug.apk
 
 ## Deploy
 
-There is no hosted site. GitHub Actions uploads the debug APK as the `hopline-debug-apk` artifact on the workflow run. A course demo installs that artifact. A Play listing needs a paid Play Console account and is listed under Paid later in `MEMORY.md`.
+The landing page is live at https://mafzalkalwardev.github.io/hopline/ and is published from the `gh-pages` branch. It currently links to the v0.1.1 preview release, built from `offline-location-and-phone-fixes`. GitHub Actions also uploads a `hopline-debug-apk` artifact from the `test.yml` workflow. A Play listing needs a paid Play Console account and is listed under Paid later in `MEMORY.md`.
 
 ## Environment
 

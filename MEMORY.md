@@ -11,6 +11,7 @@
 - 2026-12-07 — Work lands on a pull request into `main` — this run does not merge.
 - 2026-12-07 — v0.1.0 is the GitHub release on the feature commit. There is no website. The debug APK is the Actions artifact.
 - 2026-12-11 — Keys stay static. No ratchet. Broadcast keys can rotate. Safety numbers are a comparison, not a gate. The install page is `site/index.html`. iOS stays off the Android mesh.
+- 2026-12-16 — GitHub Pages is live at https://mafzalkalwardev.github.io/hopline/. The site promotes the v0.1.1 preview release built from `offline-location-and-phone-fixes`; `main` remains v0.1.0.
 
 ## Stack
 

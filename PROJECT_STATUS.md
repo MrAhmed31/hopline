@@ -2,7 +2,7 @@
 
 type: mobile
 repo: https://github.com/mafzalkalwardev/hopline
-live: https://github.com/mafzalkalwardev/hopline/releases/tag/v0.1.0
+live: https://mafzalkalwardev.github.io/hopline/ (landing page); https://github.com/mafzalkalwardev/hopline/releases/tag/v0.1.1-preview.1 (preview APK)
 
 - [x] 0 intake done
 - [x] 1 docs done
@@ -36,5 +36,6 @@ live: https://github.com/mafzalkalwardev/hopline/releases/tag/v0.1.0
 - Phase 6 — one pass. Lost peers are asserted. Threat model states that Nearby requests are auto-accepted. `flutter analyze` is clean and `flutter test` passes. No secrets. Radio and permission failures return a sentence. README commands match the Makefile.
 - Phase 7 — logo, Open Graph image, workflow PNG, phone and wide screenshots, and a short `docs/media/demo.mp4` from those frames. Widget tests draw the Ahem squares unless the screenshot test loads the real fonts, so the README images were generated with `--dart-define=screenshots=true`. GIF skipped: the media skill limits GIFs to web projects. Favicon skipped: there is no website to serve one. The square logo is `docs/media/logo.png` and `docs/media/logo.svg`.
 - Phase 8 — README follows the discovery order and includes routing, the phone demo, limits, and the roadmap.
-- Phase 9 — no GitHub Pages site. The delivery is the debug APK from Actions and the release https://github.com/mafzalkalwardev/hopline/releases/tag/v0.1.0. The release notes are the changelog. The APK is the workflow artifact, not a release upload, because this machine has no Android SDK.
+- Phase 9 — verified the live GitHub Pages site at https://mafzalkalwardev.github.io/hopline/ and the v0.1.1 preview release at https://github.com/mafzalkalwardev/hopline/releases/tag/v0.1.1-preview.1. The preview release includes a universal debug APK and comes from `offline-location-and-phone-fixes`; `main` remains v0.1.0.
 - Phase 10 — no GitHub issues were opened, so none were closed. `graphify` is not on PATH and `gsd-tools.cjs` is not installed, so the graph step is skipped.
+- 2026-12-16 — Verified the GitHub Pages landing page, its linked assets, sitemap, anchors, and preview APK return HTTP 200. The live page and v0.1.1 preview come from `offline-location-and-phone-fixes`; the default `main` branch remains v0.1.0.
