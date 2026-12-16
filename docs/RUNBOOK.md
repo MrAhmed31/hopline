@@ -70,7 +70,7 @@ adb install -r build/app/outputs/flutter-apk/app-debug.apk
 
 ## Deploy
 
-The landing page is live at https://mafzalkalwardev.github.io/hopline/ and is published from the `gh-pages` branch. It currently links to the v0.1.1 preview release, built from `offline-location-and-phone-fixes`. GitHub Actions also uploads a `hopline-debug-apk` artifact from the `test.yml` workflow. A Play listing needs a paid Play Console account and is listed under Paid later in `MEMORY.md`.
+The fork's landing page is live at https://mrahmed31.github.io/hopline/ and is published from its `gh-pages` branch. Its download button links to the fork's v0.1.1 preview release at https://github.com/MrAhmed31/hopline/releases/tag/v0.1.1-preview.2. GitHub Actions also uploads a `hopline-debug-apk` artifact from the `test.yml` workflow. A Play listing needs a paid Play Console account and is listed under Paid later in `MEMORY.md`.
 
 ## Environment
 
